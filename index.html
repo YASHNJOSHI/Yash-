@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Yash Industries | Precision Parts. Delivered.</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{--navy:#0a1628;--accent:#1e6dc0;--gold:#c8922a;--muted:#8fa3bc;--light:#d8e4f0;--border:rgba(255,255,255,0.08);}
+html{scroll-behavior:smooth;}
+body{font-family:'Inter',sans-serif;background:#fff;color:#1a2535;overflow-x:hidden;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;display:flex;align-items:center;justify-content:space-between;padding:0 48px;height:68px;background:rgba(10,22,40,0.97);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);}
+.logo{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;color:#fff;cursor:pointer;letter-spacing:1px;text-decoration:none;}
+.logo span{color:var(--gold);}
+.nav-links{display:flex;gap:28px;list-style:none;}
+.nav-links a{font-size:0.73rem;font-weight:500;color:var(--muted);cursor:pointer;letter-spacing:.8px;text-transform:uppercase;text-decoration:none;transition:color .2s;}
+.nav-links a:hover{color:#fff;}
+.nav-cta{font-size:0.75rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:#fff;background:var(--accent);padding:9px 20px;border-radius:3px;border:none;cursor:pointer;text-decoration:none;}
+.hamburger{display:none;background:none;border:none;cursor:pointer;padding:4px;}
+.mobile-menu{display:none;position:fixed;top:68px;left:0;right:0;background:var(--navy);z-index:999;padding:12px 20px;flex-direction:column;border-bottom:1px solid var(--border);}
+.mobile-menu.open{display:flex;}
+.mobile-menu a{font-size:.9rem;font-weight:500;color:var(--muted);cursor:pointer;padding:12px 0;border-bottom:1px solid var(--border);text-decoration:none;}
+
+/* HERO */
+#hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:140px 64px 100px;background:linear-gradient(135deg,#0a1628 0%,#0f2040 60%,#0d1a30 100%);position:relative;overflow:hidden;}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.02) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.02) 1px,transparent 1px);background-size:80px 80px;}
+.hero-glow{position:absolute;right:-100px;top:-100px;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(30,109,192,0.15) 0%,transparent 70%);}
+.eyebrow-h{display:inline-flex;align-items:center;gap:10px;font-size:.7rem;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);margin-bottom:22px;position:relative;}
+.eyebrow-h::before{content:'';width:22px;height:1px;background:var(--gold);}
+h1{font-family:'Playfair Display',serif;font-size:clamp(2.3rem,5vw,4rem);font-weight:700;line-height:1.08;color:#fff;max-width:620px;margin-bottom:14px;position:relative;}
+h1 em{color:var(--gold);font-style:normal;}
+.hero-tag{font-size:1rem;font-weight:300;color:var(--gold);opacity:.85;margin-bottom:16px;position:relative;}
+.hero-lead{font-size:.96rem;font-weight:300;line-height:1.85;color:var(--light);max-width:460px;margin-bottom:38px;position:relative;}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;position:relative;}
+.btn-p{font-size:.78rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:#fff;background:var(--accent);padding:12px 28px;border-radius:3px;border:none;cursor:pointer;text-decoration:none;display:inline-block;}
+.btn-g{font-size:.78rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:#fff;background:transparent;padding:12px 28px;border-radius:3px;cursor:pointer;border:1px solid rgba(255,255,255,0.25);text-decoration:none;display:inline-block;}
+.btn-wa{font-size:.78rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:#fff;background:#25d366;padding:12px 24px;border-radius:3px;border:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none;}
+.hero-stats{display:flex;margin-top:52px;position:relative;border:1px solid var(--border);border-radius:4px;overflow:hidden;background:rgba(255,255,255,0.03);max-width:540px;}
+.stat{flex:1;padding:20px 14px;text-align:center;border-right:1px solid var(--border);}
+.stat:last-child{border-right:none;}
+.stat-n{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;color:#fff;display:block;}
+.stat-l{font-size:.63rem;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-top:4px;display:block;}
+
+/* SECTIONS */
+section{padding:88px 64px;}
+.eyebrow{font-size:.68rem;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:var(--accent);margin-bottom:12px;display:flex;align-items:center;gap:10px;}
+.eyebrow::before{content:'';width:22px;height:1px;background:var(--accent);}
+h2{font-family:'Playfair Display',serif;font-size:clamp(1.7rem,3.5vw,2.5rem);font-weight:700;color:#0a1628;line-height:1.15;margin-bottom:16px;}
+h2 em{color:var(--accent);font-style:normal;}
+.lead{font-size:.93rem;color:#5a6e85;line-height:1.82;max-width:480px;}
+
+/* ABOUT */
+#about{background:#fff;}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;margin-top:44px;}
+.apt{display:flex;gap:14px;align-items:flex-start;padding:15px 16px;border:1px solid #e8edf4;border-left:3px solid var(--accent);border-radius:3px;background:#f9fbfd;margin-bottom:12px;}
+.apt h4{font-size:.88rem;font-weight:600;color:#1a2535;margin-bottom:3px;}
+.apt p{font-size:.81rem;color:#5a6e85;line-height:1.6;}
+.founder-card{background:var(--navy);border-radius:6px;padding:42px 34px;text-align:center;color:#fff;}
+.founder-avatar{width:96px;height:96px;border-radius:50%;border:2px solid var(--gold);margin:0 auto 18px;overflow:hidden;background:rgba(200,146,42,0.12);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;color:var(--gold);}
+.founder-avatar img{width:100%;height:100%;object-fit:cover;}
+.founder-name{font-family:'Playfair Display',serif;font-size:1.35rem;font-weight:700;color:#fff;margin-bottom:4px;}
+.founder-title{font-size:.73rem;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);margin-bottom:16px;}
+.founder-bio{font-size:.84rem;color:var(--muted);line-height:1.8;margin-bottom:20px;}
+.founder-email{display:inline-flex;align-items:center;gap:8px;font-size:.84rem;font-weight:500;color:var(--light);background:rgba(255,255,255,0.06);padding:10px 16px;border-radius:3px;text-decoration:none;border:1px solid rgba(255,255,255,0.1);margin-bottom:10px;}
+
+/* HOW */
+#how{background:#f7f9fc;}
+.how-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:#e8edf4;border:1px solid #e8edf4;border-radius:4px;overflow:hidden;margin-top:44px;}
+.how-card{background:#fff;padding:30px 22px;}
+.how-num{font-size:.62rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:12px;}
+.how-card h3{font-family:'Playfair Display',serif;font-size:.98rem;font-weight:600;color:#0a1628;margin-bottom:8px;}
+.how-card p{font-size:.81rem;color:#5a6e85;line-height:1.7;}
+
+/* SERVICES */
+#services{background:#fff;}
+.serv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px;}
+.serv-card{background:#fff;border:1px solid #e8edf4;border-radius:4px;padding:30px 22px;cursor:pointer;transition:all .3s;text-decoration:none;display:block;color:inherit;}
+.serv-card:hover{border-color:var(--accent);transform:translateY(-3px);box-shadow:0 8px 32px rgba(30,109,192,0.09);}
+.serv-card h3{font-size:.92rem;font-weight:600;color:#0a1628;margin-bottom:8px;}
+.serv-card p{font-size:.81rem;color:#5a6e85;line-height:1.7;margin-bottom:14px;}
+.serv-link{font-size:.76rem;font-weight:600;color:var(--accent);}
+
+/* PARTS */
+#parts{background:#f7f9fc;}
+.parts-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:44px;}
+.part-tag{padding:14px 15px;border:1px solid #e8edf4;border-radius:3px;background:#fff;display:flex;align-items:center;gap:10px;font-size:.84rem;font-weight:500;color:#2a3a50;cursor:pointer;transition:all .2s;text-decoration:none;}
+.part-tag:hover{border-color:var(--accent);color:var(--accent);}
+.pdot{width:6px;height:6px;border-radius:50%;background:var(--accent);flex-shrink:0;}
+
+/* CONTACT */
+#contact{background:#fff;}
+.contact-grid{display:grid;grid-template-columns:1fr 1.5fr;gap:56px;margin-top:44px;}
+.cinfo{display:flex;flex-direction:column;gap:22px;}
+.ci{display:flex;gap:14px;align-items:flex-start;}
+.ci-icon{width:40px;height:40px;flex-shrink:0;background:#f7f9fc;border:1px solid #d0dcea;border-radius:4px;display:flex;align-items:center;justify-content:center;}
+.ci label{font-size:.63rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#9bafc6;display:block;margin-bottom:3px;}
+.ci p,.ci a{font-size:.9rem;font-weight:500;color:#1a2535;}
+.ci a{color:var(--accent);text-decoration:none;}
+.cform{background:#fff;border:1px solid #e8edf4;border-radius:6px;padding:34px 28px;}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.fld{display:flex;flex-direction:column;gap:5px;margin-bottom:14px;}
+.fld label{font-size:.64rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:#7a8fa8;}
+.fld input,.fld select,.fld textarea{background:#f9fbfd;border:1px solid #dce6ef;border-radius:3px;padding:10px 12px;color:#1a2535;font-family:'Inter',sans-serif;font-size:.9rem;outline:none;transition:border-color .25s;width:100%;box-sizing:border-box;-webkit-appearance:none;}
+.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--accent);}
+.fld textarea{resize:vertical;min-height:100px;}
+.sub-btn{font-size:.8rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:#fff;background:var(--accent);padding:13px;border-radius:3px;border:none;cursor:pointer;width:100%;}
+.sub-btn:disabled{opacity:.6;cursor:not-allowed;}
+#form-msg{display:none;text-align:center;font-size:.84rem;font-weight:500;margin-top:10px;padding:10px;border-radius:3px;}
+#form-msg.success{display:block;color:#1a7a3c;background:#f0faf4;}
+#form-msg.error{display:block;color:#c0392b;background:#fff0f0;}
+
+/* FOOTER */
+footer{background:var(--navy);padding:50px 64px 22px;border-top:1px solid var(--border);}
+.ft{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:48px;margin-bottom:36px;}
+.ft-logo{font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:700;color:#fff;margin-bottom:14px;display:block;letter-spacing:1px;}
+.ft-logo span{color:var(--gold);}
+.ft-desc{font-size:.81rem;color:var(--muted);line-height:1.75;max-width:270px;}
+.ft-col h5{font-size:.63rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:16px;}
+.ft-col ul{list-style:none;}
+.ft-col ul li{margin-bottom:9px;}
+.ft-col ul a{font-size:.81rem;color:var(--muted);text-decoration:none;cursor:pointer;}
+.ft-col ul a:hover{color:#fff;}
+.ft-bottom{border-top:1px solid var(--border);padding-top:20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;}
+.ft-bottom p{font-size:.72rem;color:rgba(139,163,190,0.45);}
+.ft-bottom strong{color:var(--gold);}
+
+/* WA FLOAT */
+.wa-float{position:fixed;bottom:24px;left:24px;z-index:999;background:#25d366;border:none;border-radius:50%;width:56px;height:56px;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 20px rgba(37,211,102,0.4);text-decoration:none;}
+
+/* TOAST */
+#toast{display:none;position:fixed;bottom:28px;right:28px;background:var(--navy);color:#fff;padding:14px 20px;border-radius:4px;font-size:.87rem;font-weight:500;z-index:9999;box-shadow:0 8px 32px rgba(0,0,0,0.3);max-width:340px;align-items:center;gap:10px;}
+#toast.show{display:flex;}
+
+/* ADMIN */
+#admin-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.72);z-index:9998;align-items:center;justify-content:center;}
+#admin-overlay.show{display:flex;}
+.admin-box{background:#fff;border-radius:6px;padding:34px 28px;width:min(92vw,580px);max-height:82vh;overflow-y:auto;}
+.admin-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;}
+.admin-head h3{font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:700;color:var(--navy);}
+.lead-card{border:1px solid #e8edf4;border-radius:4px;padding:16px;margin-bottom:12px;}
+.lead-card .lname{font-weight:600;color:var(--navy);margin-bottom:4px;}
+.lead-card .lemail{font-size:.79rem;color:var(--accent);}
+.lead-card .ltype{font-size:.77rem;color:#5a6e85;margin-top:4px;}
+.lead-card .ldesc{font-size:.77rem;color:#5a6e85;margin-top:4px;line-height:1.6;}
+.lead-card .ldate{font-size:.68rem;color:#9bafc6;margin-top:6px;}
+.lead-actions{display:flex;gap:8px;margin-top:10px;}
+.lead-actions a{font-size:.73rem;padding:6px 12px;border-radius:3px;text-decoration:none;color:#fff;}
+.reply-btn{background:var(--accent);}
+.wa-btn-sm{background:#25d366;}
+.clear-btn{font-size:.73rem;padding:6px 12px;background:#fee2e2;color:#c0392b;border:none;border-radius:3px;cursor:pointer;}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  nav{padding:0 20px;}
+  .nav-links,.nav-cta{display:none;}
+  .hamburger{display:block;}
+  section{padding:64px 22px;}
+  #hero{padding:120px 22px 80px;}
+  .about-grid,.contact-grid{grid-template-columns:1fr;gap:36px;}
+  .how-grid{grid-template-columns:1fr 1fr;}
+  .serv-grid{grid-template-columns:1fr 1fr;}
+  .parts-grid{grid-template-columns:1fr 1fr;}
+  .ft{grid-template-columns:1fr 1fr;gap:28px;}
+  .frow{grid-template-columns:1fr;}
+  footer{padding:48px 22px 20px;}
+  .hero-stats{flex-wrap:wrap;}
+  .stat{min-width:48%;border-right:none;border-bottom:1px solid var(--border);}
+}
+@media(max-width:500px){
+  .how-grid,.serv-grid,.parts-grid{grid-template-columns:1fr;}
+  .ft{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="logo">YASH <span>INDUSTRIES</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#parts">Parts</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#" onclick="openAdmin();return false;">Admin</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Get a Quote</a>
+  <button class="hamburger" onclick="toggleMenu()">
+    <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="#fff" stroke-width="2" id="ham-icon">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+    </svg>
+  </button>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#about" onclick="closeMenu()">About</a>
+  <a href="#how" onclick="closeMenu()">How It Works</a>
+  <a href="#services" onclick="closeMenu()">Services</a>
+  <a href="#parts" onclick="closeMenu()">Parts</a>
+  <a href="#contact" onclick="closeMenu()">Contact</a>
+  <a href="#" onclick="closeMenu();openAdmin();return false;">Admin</a>
+  <a href="#contact" onclick="closeMenu()" class="btn-p" style="margin-top:10px;text-align:center;">Get a Quote</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="eyebrow-h">Aerospace Parts Sourcing & Supply — India</div>
+  <h1>Precision Parts.<br/><em>Delivered.</em></h1>
+  <p class="hero-tag">From Drawing to Doorstep.</p>
+  <p class="hero-lead">Send us your requirement — we source, coordinate, and deliver quality aerospace components through our trusted network of verified local workshops.</p>
+  <div class="hero-btns">
+    <a href="#contact" class="btn-p">Send Your Requirement</a>
+    <a href="#how" class="btn-g">How It Works</a>
+    <a href="https://wa.me/917620485435?text=Hi%20Yash%2C%20I%20have%20a%20parts%20requirement!" target="_blank" class="btn-wa">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/></svg>
+      WhatsApp
+    </a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><span class="stat-n">Fast</span><span class="stat-l">Turnaround</span></div>
+    <div class="stat"><span class="stat-n">Free</span><span class="stat-l">Consultation</span></div>
+    <div class="stat"><span class="stat-n">Best</span><span class="stat-l">Market Price</span></div>
+    <div class="stat"><span class="stat-n">100%</span><span class="stat-l">Quality Checked</span></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="eyebrow">Who We Are</div>
+  <div class="about-grid">
+    <div>
+      <h2>Aerospace Sourcing,<br/><em>Made Simple</em></h2>
+      <p class="lead" style="margin-bottom:28px;">Yash Industries bridges the gap between customers who need precision parts and skilled local workshops — delivering quality components at competitive prices.</p>
+      <div class="apt">
+        <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="#1e6dc0" stroke-width="2.5" style="flex-shrink:0;margin-top:2px"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+        <div><h4>Local Supplier Network</h4><p>Carefully selected CNC workshops, fabricators, and raw material suppliers to get your parts made right.</p></div>
+      </div>
+      <div class="apt">
+        <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="#1e6dc0" stroke-width="2.5" style="flex-shrink:0;margin-top:2px"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+        <div><h4>Quality at Every Step</h4><p>We inspect all parts before delivery — you only receive parts that pass our quality check.</p></div>
+      </div>
+      <div class="apt">
+        <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="#1e6dc0" stroke-width="2.5" style="flex-shrink:0;margin-top:2px"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+        <div><h4>Fast & Affordable</h4><p>Local workshops mean shorter lead times and lower costs — ideal for prototypes and small batches.</p></div>
+      </div>
+    </div>
+    <div class="founder-card">
+      <div class="founder-avatar">Y</div>
+      <div class="founder-name">Yash N Joshi</div>
+      <div class="founder-title">Founder — Yash Industries</div>
+      <p class="founder-bio">A passionate mechanical engineering student making aerospace parts accessible and affordable by connecting customers with trusted local workshops.</p>
+      <a href="mailto:yashnjoshi07@gmail.com" class="founder-email">
+        <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+        yashnjoshi07@gmail.com
+      </a><br/>
+      <a href="https://wa.me/917620485435?text=Hi%20Yash!" target="_blank" class="btn-wa" style="margin-top:10px;display:inline-flex;">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/></svg>
+        WhatsApp Yash
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="eyebrow">Simple Process</div>
+  <h2>From Drawing to <em>Doorstep</em></h2>
+  <p class="lead" style="margin-bottom:0">You don't need to find workshops or negotiate prices. Just share your requirement — we handle everything.</p>
+  <div class="how-grid">
+    <div class="how-card"><div class="how-num">Step 01</div><h3>Share Your Requirement</h3><p>Send us your drawing, sketch, photo, or just a description. We help define specs if needed.</p></div>
+    <div class="how-card"><div class="how-num">Step 02</div><h3>We Find the Right Workshop</h3><p>We identify the best local workshop from our network who can manufacture your part accurately.</p></div>
+    <div class="how-card"><div class="how-num">Step 03</div><h3>Parts Are Manufactured</h3><p>Our trusted workshop produces your parts. We coordinate and ensure quality at every stage.</p></div>
+    <div class="how-card"><div class="how-num">Step 04</div><h3>Delivered to Your Door</h3><p>Parts are inspected, packed, and delivered on time — with all necessary paperwork.</p></div>
+  </div>
+  <div style="text-align:center;margin-top:32px;">
+    <a href="#contact" class="btn-p">Start Your Requirement →</a>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="eyebrow">What We Offer</div>
+  <h2>Our <em>Services</em></h2>
+  <div class="serv-grid">
+    <a href="#contact" class="serv-card"><h3>Drawing & Spec Review</h3><p>We review your technical drawings and help define specs from scratch if you don't have one.</p><span class="serv-link">Get Quote →</span></a>
+    <a href="#contact" class="serv-card"><h3>Supplier Sourcing</h3><p>We identify and coordinate with the right local workshops — CNC, turning, fabrication, welding, casting.</p><span class="serv-link">Get Quote →</span></a>
+    <a href="#contact" class="serv-card"><h3>Quality Inspection</h3><p>We inspect finished parts against your requirements before dispatch.</p><span class="serv-link">Get Quote →</span></a>
+    <a href="#contact" class="serv-card"><h3>Competitive Pricing</h3><p>Local suppliers mean lower costs, especially for prototypes and small batches.</p><span class="serv-link">Get Quote →</span></a>
+    <a href="#contact" class="serv-card"><h3>Fast Turnaround</h3><p>We manage timelines proactively so your parts arrive when you need them.</p><span class="serv-link">Get Quote →</span></a>
+    <a href="#contact" class="serv-card"><h3>End-to-End Delivery</h3><p>From order placement to your doorstep — logistics, packing, and documentation included.</p><span class="serv-link">Get Quote →</span></a>
+  </div>
+</section>
+
+<!-- PARTS -->
+<section id="parts">
+  <div class="eyebrow">What We Can Get Made</div>
+  <h2>Parts We <em>Source & Supply</em></h2>
+  <div class="parts-grid">
+    <a href="#contact" class="part-tag"><span class="pdot"></span>CNC Machined Components</a>
+    <a href="#contact" class="part-tag"><span class="pdot"></span>Turned Parts & Shafts</a>
+    <a href="#contact" class="part-tag"><span class="pdot"></span>Structural Brackets & Mounts</a>
+    <a href="#contact" class="part-tag"><span class="pdot"></span>Sheet Metal Fabrications</a>
+    <a href="#contact" class="part-tag"><span class="pdot"></span>Welded Assemblies</a>
+    <a href="#contact" class="part-tag"><span class="pdot"></span>Fasteners & Hardware</a>
+    <a href="#contact" class="part-tag"><span class="pdot"></span>Prototype Parts (1–5 pcs)</a>
+    <a href="#contact" class="part-tag"><span class="pdot"></span>Small Batch Production</a>
+    <a href="#contact" class="part-tag"><span class="pdot"></span>Aluminium & Steel Parts</a>
+    <a href="#contact" class="part-tag"><span class="pdot"></span>Titanium Alloy Components</a>
+    <a href="#contact" class="part-tag"><span class="pdot"></span>Housings & Enclosures</a>
+    <a href="#contact" class="part-tag"><span class="pdot"></span>Custom One-Off Components</a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="eyebrow">Get in Touch</div>
+  <h2>Send Us Your <em>Requirement</em></h2>
+  <div class="contact-grid">
+    <div class="cinfo">
+      <p style="font-size:.91rem;color:#5a6e85;line-height:1.82;">Describe what you need — a drawing, sketch, photo, or just a description. We reply with a quote as quickly as possible.</p>
+      <div class="ci">
+        <div class="ci-icon"><svg width="17" height="17" fill="none" viewBox="0 0 24 24" stroke="#1e6dc0" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg></div>
+        <div><label>Email</label><a href="mailto:yashnjoshi07@gmail.com">yashnjoshi07@gmail.com</a></div>
+      </div>
+      <div class="ci">
+        <div class="ci-icon"><svg width="17" height="17" fill="none" viewBox="0 0 24 24" stroke="#1e6dc0" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg></div>
+        <div><label>WhatsApp</label><a href="https://wa.me/917620485435" target="_blank">+91 7620485435</a></div>
+      </div>
+      <div class="ci">
+        <div class="ci-icon"><svg width="17" height="17" fill="none" viewBox="0 0 24 24" stroke="#1e6dc0" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div>
+        <div><label>Response Time</label><p>Within 24 hours</p></div>
+      </div>
+      <div class="ci">
+        <div class="ci-icon"><svg width="17" height="17" fill="none" viewBox="0 0 24 24" stroke="#1e6dc0" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0zM15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg></div>
+        <div><label>Based In</label><p>India — Serving Clients Nationwide</p></div>
+      </div>
+      <a href="https://wa.me/917620485435?text=Hi%20Yash%2C%20I%20have%20a%20requirement!" target="_blank" class="btn-wa" style="justify-content:center;">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/></svg>
+        Chat on WhatsApp
+      </a>
+    </div>
+    <div class="cform">
+      <div class="frow">
+        <div class="fld"><label>Your Name *</label><input type="text" id="f-name" placeholder="Rahul Sharma"/></div>
+        <div class="fld"><label>Company / Institute</label><input type="text" id="f-company" placeholder="IIT Bombay / XYZ Pvt Ltd"/></div>
+      </div>
+      <div class="frow">
+        <div class="fld"><label>Email Address *</label><input type="email" id="f-email" placeholder="you@email.com"/></div>
+        <div class="fld"><label>Phone / WhatsApp</label><input type="tel" id="f-phone" placeholder="+91 98765 43210"/></div>
+      </div>
+      <div class="fld">
+        <label>Type of Requirement *</label>
+        <select id="f-type">
+          <option value="">What do you need?</option>
+          <option>Single Part / Prototype</option>
+          <option>Small Batch (2–50 pcs)</option>
+          <option>Bulk Order (50+ pcs)</option>
+          <option>Student / College Project</option>
+          <option>Repair / Replacement Part</option>
+          <option>Not Sure — Need Consultation</option>
+        </select>
+      </div>
+      <div class="fld">
+        <label>Part Description *</label>
+        <textarea id="f-desc" placeholder="Describe the part — material, size, quantity, timeline, and any drawing or reference you can share."></textarea>
+      </div>
+      <button class="sub-btn" id="sub-btn" onclick="submitForm()">Submit Requirement →</button>
+      <div id="form-msg"></div>
+      <p style="font-size:.73rem;color:#9bafc6;text-align:center;margin-top:10px;">🔒 Your info is safe. We respond within 24 hours.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft">
+    <div>
+      <span class="ft-logo">YASH <span>INDUSTRIES</span></span>
+      <p class="ft-desc">Aerospace parts sourcing and supply — connecting your requirements with trusted local workshops to deliver quality at the best price. Founded by Yash N Joshi.</p>
+      <div style="margin-top:16px;display:flex;gap:10px;">
+        <a href="mailto:yashnjoshi07@gmail.com" style="width:34px;height:34px;border:1px solid var(--border);border-radius:3px;display:flex;align-items:center;justify-content:center;">
+          <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="#8fa3bc" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+        </a>
+        <a href="https://wa.me/917620485435" target="_blank" style="width:34px;height:34px;border:1px solid var(--border);border-radius:3px;display:flex;align-items:center;justify-content:center;">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="#8fa3bc"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="ft-col">
+      <h5>Services</h5>
+      <ul>
+        <li><a href="#services">Parts Sourcing</a></li>
+        <li><a href="#services">Supplier Coordination</a></li>
+        <li><a href="#services">Quality Inspection</a></li>
+        <li><a href="#services">Prototypes & Batches</a></li>
+        <li><a href="#services">End-to-End Delivery</a></li>
+      </ul>
+    </div>
+    <div class="ft-col">
+      <h5>Company</h5>
+      <ul>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#how">How It Works</a></li>
+        <li><a href="#parts">Parts We Source</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="ft-bottom">
+    <p>© 2025 Yash Industries. Founded by <strong>Yash N Joshi</strong>.</p>
+    <p>Aerospace Parts Sourcing — India</p>
+  </div>
+</footer>
+
+<!-- WA FLOAT -->
+<a href="https://wa.me/917620485435?text=Hi%20Yash%2C%20I%20have%20a%20parts%20requirement!" target="_blank" class="wa-float">
+  <svg viewBox="0 0 24 24" width="28" height="28" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/></svg>
+</a>
+
+<!-- TOAST -->
+<div id="toast">
+  <span id="toast-icon"></span>
+  <span id="toast-msg"></span>
+  <span onclick="hideToast()" style="margin-left:auto;cursor:pointer;opacity:.7;">✕</span>
+</div>
+
+<!-- ADMIN OVERLAY -->
+<div id="admin-overlay" onclick="if(event.target===this)closeAdmin()">
+  <div class="admin-box">
+    <div class="admin-head">
+      <h3>Admin Panel</h3>
+      <button onclick="closeAdmin()" style="background:none;border:none;cursor:pointer;font-size:20px;color:#5a6e85;">✕</button>
+    </div>
+    <div id="admin-body"></div>
+  </div>
+</div>
+
+<script>
+// ── MOBILE MENU ──
+function toggleMenu(){
+  var m=document.getElementById('mobile-menu');
+  m.classList.toggle('open');
+}
+function closeMenu(){
+  document.getElementById('mobile-menu').classList.remove('open');
+}
+
+// ── TOAST ──
+var toastTimer;
+function showToast(msg,type){
+  var t=document.getElementById('toast');
+  var i=document.getElementById('toast-icon');
+  var m=document.getElementById('toast-msg');
+  i.textContent=type==='success'?'✅':type==='error'?'❌':'ℹ️';
+  m.textContent=msg;
+  t.style.background=type==='success'?'#1a7a3c':type==='error'?'#c0392b':'#0a1628';
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(hideToast,5000);
+}
+function hideToast(){
+  document.getElementById('toast').classList.remove('show');
+}
+
+// ── FORM SUBMIT ──
+function submitForm(){
+  var name=document.getElementById('f-name').value.trim();
+  var email=document.getElementById('f-email').value.trim();
+  var type=document.getElementById('f-type').value;
+  var desc=document.getElementById('f-desc').value.trim();
+  var company=document.getElementById('f-company').value.trim();
+  var phone=document.getElementById('f-phone').value.trim();
+  var msg=document.getElementById('form-msg');
+  var btn=document.getElementById('sub-btn');
+
+  if(!name||!email||!type||!desc){
+    msg.textContent='⚠ Please fill in all required fields.';
+    msg.className='error';
+    return;
+  }
+  btn.disabled=true;
+  btn.textContent='Submitting...';
+
+  setTimeout(function(){
+    var entry={name:name,company:company,email:email,phone:phone,type:type,description:desc,id:Date.now(),date:new Date().toLocaleString()};
+    var prev=JSON.parse(localStorage.getItem('yi_leads')||'[]');
+    prev.unshift(entry);
+    localStorage.setItem('yi_leads',JSON.stringify(prev));
+
+    // Clear form
+    ['f-name','f-company','f-email','f-phone','f-desc'].forEach(function(id){document.getElementById(id).value='';});
+    document.getElementById('f-type').value='';
+
+    msg.textContent='✅ Requirement submitted! Yash will reply within 24 hours.';
+    msg.className='success';
+    btn.disabled=false;
+    btn.textContent='Submit Requirement →';
+    showToast('Requirement submitted! Yash will reply within 24 hours.','success');
+  },900);
+}
+
+// ── ADMIN ──
+function openAdmin(){
+  document.getElementById('admin-overlay').classList.add('show');
+  renderAdmin(false);
+}
+function closeAdmin(){
+  document.getElementById('admin-overlay').classList.remove('show');
+}
+function renderAdmin(authed){
+  var body=document.getElementById('admin-body');
+  if(!authed){
+    body.innerHTML='<p style="font-size:.84rem;color:#5a6e85;margin-bottom:14px;">Enter admin password to view leads.</p>'
+      +'<input type="password" id="admin-pw" placeholder="Password" style="width:100%;padding:10px 12px;border:1px solid #dce6ef;border-radius:3px;font-family:inherit;font-size:.9rem;outline:none;margin-bottom:12px;box-sizing:border-box;"/>'
+      +'<button onclick="adminLogin()" style="width:100%;font-size:.8rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:#fff;background:#1e6dc0;padding:12px;border-radius:3px;border:none;cursor:pointer;">Login</button>'
+      +'<p style="font-size:.7rem;color:#9bafc6;margin-top:10px;text-align:center;">Password: yash2025</p>';
+  } else {
+    var subs=JSON.parse(localStorage.getItem('yi_leads')||'[]');
+    var html='<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">'
+      +'<span style="font-size:.82rem;font-weight:600;color:#1e6dc0;">'+subs.length+' submission(s)</span>'
+      +'<button class="clear-btn" onclick="clearLeads()">Clear All</button></div>';
+    if(subs.length===0){
+      html+='<p style="font-size:.84rem;color:#5a6e85;">No submissions yet. Share the website!</p>';
+    } else {
+      subs.forEach(function(s){
+        html+='<div class="lead-card">'
+          +'<div class="lname">'+s.name+(s.company?' — '+s.company:'')+'</div>'
+          +'<div class="lemail">'+s.email+(s.phone?' | '+s.phone:'')+'</div>'
+          +'<div class="ltype"><strong>Type:</strong> '+s.type+'</div>'
+          +'<div class="ldesc">'+s.description+'</div>'
+          +'<div class="ldate">'+s.date+'</div>'
+          +'<div class="lead-actions">'
+          +'<a href="mailto:'+s.email+'" class="reply-btn">Reply by Email</a>'
+          +(s.phone?'<a href="https://wa.me/'+s.phone.replace(/\D/g,'')+'" target="_blank" class="wa-btn-sm">WhatsApp</a>':'')
+          +'</div></div>';
+      });
+    }
+    body.innerHTML=html;
+  }
+}
+function adminLogin(){
+  var pw=document.getElementById('admin-pw').value;
+  if(pw==='yash2025'){ renderAdmin(true); }
+  else showToast('Incorrect password','error');
+}
+function clearLeads(){
+  if(confirm('Clear all leads?')){localStorage.removeItem('yi_leads');renderAdmin(true);}
+}
+
+// ── SCROLL ANIMATION ──
+var observer=new IntersectionObserver(function(entries){
+  entries.forEach(function(e){
+    if(e.isIntersecting) e.target.style.opacity='1',e.target.style.transform='translateY(0)';
+  });
+},{threshold:0.1});
+document.querySelectorAll('.apt,.serv-card,.how-card,.part-tag').forEach(function(el){
+  el.style.opacity='0';el.style.transform='translateY(18px)';el.style.transition='opacity .5s ease, transform .5s ease';
+  observer.observe(el);
+});
+</script>
+</body>
+</html>
